@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safeguard Smart Helmet | Smart Protection, Safer Journey</title>
+<style>
+:root{--navy:#0f2a4a;--orange:#f47b20;--white:#fff;--bg:#f5f7fa;--ink:#1b2430;--muted:#5b6675;--line:#dde3ea}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Trebuchet MS",Verdana,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+header{background:var(--navy);color:var(--white);position:sticky;top:0;z-index:10}
+.nav{max-width:1050px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.brand{font-weight:700;font-size:1.2rem;display:flex;align-items:center;gap:8px}
+.brand svg{width:30px;height:30px}
+nav ul{list-style:none;display:flex;gap:18px;flex-wrap:wrap}
+nav a{padding:4px 2px;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--orange)}
+.menu-btn{display:none;background:none;border:1px solid #fff6;color:#fff;padding:6px 12px;border-radius:6px;font-size:1rem}
+.hero{background:var(--navy);color:var(--white);padding:70px 20px 80px}
+.hero-in{max-width:1050px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:12px}
+.hero p{color:#cfd9e6;max-width:46ch;margin-bottom:24px}
+.btn{display:inline-block;background:var(--orange);color:#fff;border:0;padding:12px 24px;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer}
+.btn:hover{background:#d96a15}
+.hero svg{width:100%;max-width:320px;justify-self:center}
+section{padding:60px 20px}
+.wrap{max-width:1050px;margin:auto}
+h2{color:var(--navy);font-size:1.8rem;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{color:var(--navy);margin-bottom:6px}
+.card .price{font-size:1.5rem;font-weight:700;color:var(--orange);margin:8px 0}
+.swatch{height:90px;border-radius:8px;margin-bottom:14px;display:flex;align-items:center;justify-content:center}
+.swatch svg{width:64px;height:64px}
+.qty{display:flex;align-items:center;gap:8px;margin:10px 0}
+.qty button{width:32px;height:32px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:1.1rem;cursor:pointer}
+.alt{background:#fff}
+.note{margin-top:20px;font-size:.9rem;color:var(--muted)}
+#cart{background:var(--navy);color:#fff;border-radius:12px;padding:24px}
+#cart h2{color:#fff}
+#cart ul{list-style:none;margin:12px 0}
+#cart li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #fff3}
+#cart .rm{background:none;border:0;color:var(--orange);cursor:pointer;font-size:.9rem}
+.total{font-size:1.3rem;font-weight:700;margin:12px 0}
+form{display:grid;gap:14px;max-width:520px}
+label{font-weight:700;font-size:.95rem}
+input,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px}
+.err{color:#b3261e;font-size:.85rem;min-height:1.1em}
+#thanks{display:none;background:#e6f6ec;border:1px solid #9ad3ae;padding:14px;border-radius:8px;max-width:520px}
+footer{background:var(--navy);color:#cfd9e6;padding:30px 20px;text-align:center}
+footer .soc{display:flex;gap:18px;justify-content:center;margin-bottom:10px}
+footer a:hover{color:var(--orange)}
+@media(max-width:720px){
+ .hero-in{grid-template-columns:1fr}
+ .menu-btn{display:block}
+ nav{width:100%;display:none}
+ nav.open{display:block}
+ nav ul{flex-direction:column;gap:8px;padding-top:8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="nav">
+  <a href="#home" class="brand">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l15 6v11c0 9-6 15-15 18C11 35 5 29 5 20V9z" fill="#f47b20"/><path d="M11 24a9 9 0 0118 0z" fill="#fff"/><rect x="10" y="24" width="20" height="3" rx="1.5" fill="#fff"/></svg>
+   Safeguard
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+  <nav id="mainNav" aria-label="Main">
+   <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#enquiry">Enquiry</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#cart" id="cartLink">Cart (0)</a></li>
+   </ul>
+  </nav>
+ </div>
+</header>
+
+<main>
+<div class="hero" id="home">
+ <div class="hero-in">
+  <div>
+   <h1>A helmet that watches out for you.</h1>
+   <p>Smart Protection, Safer Journey. Alcohol alert, Bluetooth calling and rain warning in one affordable helmet.</p>
+   <a class="btn" href="#products">Shop the helmet</a>
+  </div>
+  <svg viewBox="0 0 200 200" role="img" aria-label="Helmet inside a shield with signal waves">
+   <path d="M100 10l80 30v55c0 50-33 80-80 95-47-15-80-45-80-95V40z" fill="#f47b20"/>
+   <path d="M55 115a45 45 0 0190 0z" fill="#fff"/>
+   <rect x="50" y="115" width="100" height="14" rx="7" fill="#fff"/>
+   <path d="M150 70q14 10 0 24M160 60q22 22 0 44" stroke="#0f2a4a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </svg>
+ </div>
+</div>
+
+<section id="about" class="alt">
+ <div class="wrap">
+  <h2>About Safeguard</h2>
+  <p class="sub">We make helmets that protect your head and help you ride smarter.</p>
+  <p style="max-width:70ch">Road accidents are a serious concern in India, and two-wheeler riders are among the most exposed. Safeguard Smart Helmet adds simple, affordable technology to a lightweight helmet: it warns you about alcohol, lets you take calls hands-free and tells you when rain starts. Our mission is to develop smart safety products that protect riders and improve their riding experience.</p>
+  <p class="note"><strong>Important:</strong> The electronic features are extra safety aids. They do not replace certified helmet standards. Always follow traffic rules.</p>
+ </div>
+</section>
+
+<section id="products">
+ <div class="wrap">
+  <h2>Products</h2>
+  <p class="sub">One helmet, three colours. Every model costs ₹2,499.</p>
+  <div class="grid" id="productGrid"></div>
+ </div>
+</section>
+
+<section id="features" class="alt">
+ <div class="wrap">
+  <h2>Features</h2>
+  <p class="sub">Built for Indian riders and budgets.</p>
+  <div class="grid">
+   <div class="card"><h3>Alcohol detection</h3><p>Detects alcohol and gives a warning so you can avoid riding after drinking.</p></div>
+   <div class="card"><h3>Bluetooth calling</h3><p>Talk through the built-in mic and speaker without holding your phone.</p></div>
+   <div class="card"><h3>Rain alert</h3><p>A buzzer tells you rain has started so you can slow down.</p></div>
+   <div class="card"><h3>Safety alerts</h3><p>Helps you stay aware of risky conditions on the road.</p></div>
+   <div class="card"><h3>Lightweight shell</h3><p>Comfortable enough to wear every day.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="cartSection">
+ <div class="wrap">
+  <div id="cart">
+   <h2>Your cart</h2>
+   <ul id="cartList"></ul>
+   <div class="total" id="cartTotal">Total: ₹0</div>
+   <button class="btn" id="checkoutBtn" type="button" disabled>Request order</button>
+   <p id="cartMsg" style="margin-top:10px"></p>
+   <p class="note" style="color:#cfd9e6">Demo storefront: no payment is processed and orders are not sent until a backend is connected.</p>
+  </div>
+ </div>
+</section>
+
+<section id="enquiry" class="alt">
+ <div class="wrap">
+  <h2>Enquiry</h2>
+  <p class="sub">Tell us what you need and we will get back to you.</p>
+  <form id="enqForm" novalidate>
+   <div><label for="name">Name</label><input id="name" autocomplete="name"><div class="err" id="eName"></div></div>
+   <div><label for="email">Email</label><input id="email" type="email" autocomplete="email"><div class="err" id="eEmail"></div></div>
+   <div><label for="mobile">Mobile (10 digits)</label><input id="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number"><div class="err" id="eMobile"></div></div>
+   <div><label for="msg">Message</label><textarea id="msg" rows="4"></textarea></div>
+   <button class="btn" type="submit">Send enquiry</button>
+  </form>
+  <div id="thanks" role="status" aria-live="polite">Your enquiry status will appear here.</div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <h2>Contact us</h2>
+  <p class="sub">Safeguard Smart Helmet, Geeta University</p>
+  <p>Email: info@safeguardhelmet.example<br>Phone: +91 00000 00000</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="soc"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">YouTube</a><a href="#">WhatsApp</a></div>
+ <p>©️ 2026 Safeguard Smart Helmet. Smart Protection, Safer Journey.</p>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+
+  const PRICE = 2499;
+  const products = [
+    { id: "navy", name: "Navy Shield", color: "#0f2a4a" },
+    { id: "orange", name: "Orange Rider", color: "#f47b20" },
+    { id: "white", name: "White Pro", color: "#e9edf2" }
+  ];
+
+  const cart = {};
+  const qtyState = Object.fromEntries(products.map(p => [p.id, 1]));
+  const fmt = value => "₹" + Number(value).toLocaleString("en-IN");
+  const byId = id => document.getElementById(id);
+
+  // Restore the cart when the page is reopened in the same browser.
+  try {
+    const saved = JSON.parse(localStorage.getItem("safeguard-cart") || "{}");
+    products.forEach(p => {
+      const qty = Number(saved[p.id]);
+      if (Number.isInteger(qty) && qty > 0 && qty <= 99) cart[p.id] = qty;
+    });
+  } catch (_) {
+    // Ignore invalid or unavailable browser storage.
+  }
+
+  function saveCart() {
+    try { localStorage.setItem("safeguard-cart", JSON.stringify(cart)); }
+    catch (_) { /* The cart still works for this page session. */ }
+  }
+
+  function renderProducts() {
+    const grid = byId("productGrid");
+    grid.replaceChildren();
+
+    products.forEach(product => {
+      const card = document.createElement("article");
+      card.className = "card";
+      const swatch = document.createElement("div");
+      swatch.className = "swatch";
+      swatch.style.background = product.color;
+      swatch.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 40a22 22 0 0144 0z" fill="${product.id === "white" ? "#0f2a4a" : "#fff"}"/><rect x="8" y="40" width="48" height="7" rx="3.5" fill="${product.id === "white" ? "#0f2a4a" : "#fff"}"/></svg>`;
+
+      const heading = document.createElement("h3");
+      heading.textContent = product.name;
+      const price = document.createElement("div");
+      price.className = "price";
+      price.textContent = fmt(PRICE);
+
+      const qty = document.createElement("div");
+      qty.className = "qty";
+      const decrease = document.createElement("button");
+      decrease.type = "button";
+      decrease.textContent = "−";
+      decrease.setAttribute("aria-label", `Decrease quantity of ${product.name}`);
+      decrease.addEventListener("click", () => changeQuantity(product.id, -1));
+      const amount = document.createElement("span");
+      amount.id = `q-${product.id}`;
+      amount.setAttribute("aria-live", "polite");
+      amount.textContent = qtyState[product.id];
+      const increase = document.createElement("button");
+      increase.type = "button";
+      increase.textContent = "+";
+      increase.setAttribute("aria-label", `Increase quantity of ${product.name}`);
+      increase.addEventListener("click", () => changeQuantity(product.id, 1));
+      qty.append(decrease, amount, increase);
+
+      const add = document.createElement("button");
+      add.className = "btn";
+      add.type = "button";
+      add.textContent = "Add to Cart";
+      add.addEventListener("click", () => {
+        cart[product.id] = (cart[product.id] || 0) + qtyState[product.id];
+        saveCart();
+        renderCart();
+        byId("cartMsg").textContent = `${product.name} added to your cart.`;
+      });
+
+      card.append(swatch, heading, price, qty, add);
+      grid.appendChild(card);
+    });
+  }
+
+  function changeQuantity(id, delta) {
+    qtyState[id] = Math.min(10, Math.max(1, qtyState[id] + delta));
+    byId(`q-${id}`).textContent = qtyState[id];
+  }
+
+  function renderCart() {
+    const list = byId("cartList");
+    list.replaceChildren();
+    let count = 0;
+    let total = 0;
+
+    products.forEach(product => {
+      const quantity = cart[product.id] || 0;
+      if (!quantity) return;
+
+      count += quantity;
+      total += quantity * PRICE;
+
+      const item = document.createElement("li");
+      const description = document.createElement("span");
+      description.textContent = `${product.name} × ${quantity}`;
+      const actions = document.createElement("span");
+      actions.append(document.createTextNode(fmt(quantity * PRICE) + " "));
+      const remove = document.createElement("button");
+      remove.className = "rm";
+      remove.type = "button";
+      remove.textContent = "Remove";
+      remove.setAttribute("aria-label", `Remove ${product.name} from cart`);
+      remove.addEventListener("click", () => {
+        delete cart[product.id];
+        saveCart();
+        renderCart();
+        byId("cartMsg").textContent = `${product.name} removed from your cart.`;
+      });
+      actions.appendChild(remove);
+      item.append(description, actions);
+      list.appendChild(item);
+    });
+
+    if (count === 0) {
+      const empty = document.createElement("li");
+      empty.textContent = "Your cart is empty. Add a helmet to begin.";
+      list.appendChild(empty);
+    }
+
+    byId("cartTotal").textContent = "Total: " + fmt(total);
+    byId("cartLink").textContent = `Cart (${count})`;
+    byId("checkoutBtn").disabled = count === 0;
+    byId("checkoutBtn").style.opacity = count === 0 ? ".6" : "1";
+    byId("checkoutBtn").style.cursor = count === 0 ? "not-allowed" : "pointer";
+  }
+
+  byId("checkoutBtn").addEventListener("click", () => {
+    const selected = products
+      .filter(p => cart[p.id])
+      .map(p => `${p.name} × ${cart[p.id]} = ${fmt(cart[p.id] * PRICE)}`);
+    if (!selected.length) {
+      byId("cartMsg").textContent = "Add a helmet to your cart first.";
+      return;
+    }
+
+    const total = products.reduce((sum, p) => sum + (cart[p.id] || 0) * PRICE, 0);
+    byId("msg").value =
+      "Order enquiry:\n" + selected.join("\n") +
+      `\nTotal: ${fmt(total)}\n\nPlease contact me about availability and delivery.`;
+    byId("cartMsg").textContent = "Your order details have been added to the enquiry form below.";
+    byId("enqForm").style.display = "grid";
+    byId("thanks").style.display = "none";
+    byId("enquiry").scrollIntoView({ behavior: "smooth" });
+    byId("name").focus({ preventScroll: true });
+  });
+
+  byId("enqForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = byId("name").value.trim();
+    const email = byId("email").value.trim();
+    const mobile = byId("mobile").value.replace(/\D/g, "");
+    const message = byId("msg").value.trim();
+
+    byId("eName").textContent = name ? "" : "Enter your name.";
+    byId("eEmail").textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+      ? "" : "Enter a valid email address.";
+    byId("eMobile").textContent = /^\d{10}$/.test(mobile)
+      ? "" : "Enter a valid 10-digit mobile number.";
+
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\d{10}$/.test(mobile)) {
+      return;
+    }
+
+    // This static demo has no server/email integration. Do not claim it sent the enquiry.
+    byId("thanks").textContent =
+      "Your details passed validation in this browser. This demo has no server connected, so your enquiry has NOT been sent. Connect a backend or email service to receive it.";
+    byId("thanks").style.display = "block";
+    byId("enqForm").style.display = "none";
+  });
+
+  // Clear field errors as the visitor edits the form.
+  [["name", "eName"], ["email", "eEmail"], ["mobile", "eMobile"]].forEach(([field, error]) => {
+    byId(field).addEventListener("input", () => { byId(error).textContent = ""; });
+  });
+
+  const menuButton = byId("menuBtn");
+  const nav = byId("mainNav");
+  menuButton.addEventListener("click", () => {
+    const isOpen = nav.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
+  });
+  nav.addEventListener("click", event => {
+    if (event.target.closest("a")) {
+      nav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  renderProducts();
+  renderCart();
+})();
+</script>
+</body>
+</html>
